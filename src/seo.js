@@ -1,11 +1,10 @@
-import { COMPANY, MONTHLY_FEE, MONTH_COUNT, PLAN_TOTAL, TERMS, TOTAL_WINNERS, formatINR } from './data';
+import { CLUB, COMPANY, MONTHLY_FEE, MONTH_COUNT, PLAN_TOTAL, TERMS, TOTAL_WINNERS, formatINR } from './data';
 
 export const CLUB_PATH = '#/winners-club';
 
-export const CLUB_TITLE = 'WellMart Winners Club | ₹500/month lucky draw, Kasaragod';
+export const CLUB_TITLE = CLUB.seo.title;
 
-export const CLUB_DESCRIPTION =
-  'WellMart Winners Club in Kasaragod. Pay ₹500 a month for 4 months. 100 winners across live monthly draws. iPhone, gold, cash, a Thar or a house. WhatsApp to join.';
+export const CLUB_DESCRIPTION = CLUB.seo.description;
 
 function siteBase() {
   if (typeof window === 'undefined') return '';
@@ -71,7 +70,7 @@ export function applySeo({ title, description, index, url, jsonLd }) {
 
   if (index) {
     upsertMeta('meta[name="geo.region"]', { name: 'geo.region', content: 'IN-KL' });
-    upsertMeta('meta[name="geo.placename"]', { name: 'geo.placename', content: 'Kasaragod' });
+    upsertMeta('meta[name="geo.placename"]', { name: 'geo.placename', content: COMPANY.postalAddress.locality });
   }
 
   const image = ogImageUrl();
@@ -94,13 +93,14 @@ export function applySeo({ title, description, index, url, jsonLd }) {
 export function clubJsonLd() {
   const url = clubUrl();
   const image = ogImageUrl();
+  const { street, locality, region, postalCode, country } = COMPANY.postalAddress;
   const address = {
     '@type': 'PostalAddress',
-    streetAddress: 'Golden Arcade Building, 2nd Floor, New Bus Stand',
-    addressLocality: 'Kasaragod',
-    addressRegion: 'Kerala',
-    postalCode: '671121',
-    addressCountry: 'IN',
+    streetAddress: street,
+    addressLocality: locality,
+    addressRegion: region,
+    postalCode,
+    addressCountry: country,
   };
 
   return {
@@ -116,7 +116,7 @@ export function clubJsonLd() {
         telephone: COMPANY.phone,
         email: COMPANY.email,
         address,
-        areaServed: 'Kasaragod',
+        areaServed: locality,
         priceRange: formatINR(MONTHLY_FEE),
       },
       {
@@ -133,7 +133,7 @@ export function clubJsonLd() {
         '@type': 'Offer',
         '@id': `${url}#offer`,
         name: `WellMart Winners Club ${MONTH_COUNT}-month plan`,
-        description: `Pay ${formatINR(MONTHLY_FEE)} a month for ${MONTH_COUNT} months (${formatINR(PLAN_TOTAL)}). ${TOTAL_WINNERS} winners across live monthly draws in Kasaragod.`,
+        description: `Pay ${formatINR(MONTHLY_FEE)} a month for ${MONTH_COUNT} months (${formatINR(PLAN_TOTAL)}). ${TOTAL_WINNERS} winners across live monthly draws in ${locality}.`,
         url,
         price: String(PLAN_TOTAL),
         priceCurrency: 'INR',

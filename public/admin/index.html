@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>WellMart content manager</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <script>
+      // Sveltia CMS follows the device's dark mode until the editor picks a theme in its
+      // settings. Start in the light theme instead; a theme picked there afterwards is kept.
+      try {
+        const key = 'sveltia-cms.prefs';
+        const stored = JSON.parse(localStorage.getItem(key));
+        const prefs = stored && typeof stored === 'object' ? stored : {};
+        if (!prefs.theme) {
+          prefs.theme = 'light';
+          localStorage.setItem(key, JSON.stringify(prefs));
+        }
+        if (prefs.theme !== 'auto') {
+          // Applied before the CMS starts, so the page does not flash dark first.
+          Object.assign(document.documentElement.dataset, { theme: prefs.theme, autoTheming: 'false' });
+        }
+      } catch {
+        // Without storage access the CMS follows the device setting.
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Sveltia CMS reads its settings from config.yml in this folder. -->
+    <script src="https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js"></script>
+  </body>
+</html>

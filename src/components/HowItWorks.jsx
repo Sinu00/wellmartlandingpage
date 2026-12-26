@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import Icon from './Icon';
-import { STEPS } from '../data';
+import { CLUB, STEPS } from '../data';
 
 export default function HowItWorks() {
   const ref = useRef(null);
@@ -25,16 +25,13 @@ export default function HowItWorks() {
     <section className="section" id="how" ref={ref}>
       <div className="wrap">
         <div className="section-head rv">
-          <p className="eyebrow">How it works</p>
-          <h2>How WellMart Winners Club works.</h2>
-          <p>
-            The plan runs for four months. Stay paid up and you are automatically entered into every monthly draw,
-            including the bumper draw in month four.
-          </p>
+          <p className="eyebrow">{CLUB.how.eyebrow}</p>
+          <h2>{CLUB.how.title}</h2>
+          <p>{CLUB.how.text}</p>
         </div>
         <div className="steps">
-          {STEPS.map((s) => (
-            <article className="step" key={s.title}>
+          {STEPS.map((s, i) => (
+            <article className="step" key={i}>
               <div className="ic">
                 <Icon name={s.icon} />
               </div>

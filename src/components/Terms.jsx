@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TERMS } from '../data';
+import { TERMS, TERMS_INTRO } from '../data';
 
 /** Accordion that keeps exactly one term open at a time. */
 export default function Terms() {
@@ -9,16 +9,13 @@ export default function Terms() {
     <section className="section" id="terms">
       <div className="wrap terms-grid">
         <div className="sticky rv">
-          <p className="eyebrow">Terms &amp; conditions</p>
-          <h2 className="terms-title">WellMart Winners Club terms, in plain words.</h2>
-          <p>
-            Please read these before you join. Payments are non-refundable, and only members who complete all four
-            months are eligible for prizes.
-          </p>
+          <p className="eyebrow">{TERMS_INTRO.eyebrow}</p>
+          <h2 className="terms-title">{TERMS_INTRO.title}</h2>
+          <p>{TERMS_INTRO.text}</p>
         </div>
         <div className="acc rv">
           {TERMS.map((t, i) => (
-            <details key={t.title} open={open === i}>
+            <details key={i} open={open === i}>
               <summary
                 onClick={(e) => {
                   e.preventDefault();

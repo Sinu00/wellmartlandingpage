@@ -1,16 +1,14 @@
 import PageHero from '../components/PageHero';
 import ProductGrid from '../components/ProductGrid';
+import { PAGES } from '../data';
 import useSeo from '../hooks/useSeo';
 
 export default function Furniture() {
-  useSeo({ title: 'Furniture | WellMart Kasaragod', description: 'Furniture at WellMart, Kasaragod.', index: false });
+  const { seo, hero } = PAGES.furniture;
+  useSeo({ title: seo.title, description: seo.description, index: false });
   return (
     <main>
-      <PageHero
-        eyebrow="Furniture"
-        title="Sofas, dining, wardrobes, and beds."
-        lede="See a sample of what we keep at the Golden Arcade showroom. WhatsApp us for current stock and size."
-      />
+      <PageHero {...hero} />
       <section className="section">
         <div className="wrap">
           <ProductGrid category="furniture" />

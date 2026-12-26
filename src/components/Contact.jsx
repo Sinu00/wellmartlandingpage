@@ -1,21 +1,20 @@
 import Button from './Button';
 import Icon from './Icon';
-import { COMPANY, JOIN_LINK } from '../data';
+import { CLUB, COMPANY, JOIN_LINK } from '../data';
 
 export default function Contact() {
+  const { contact } = CLUB;
+
   return (
     <section className="contact" id="contact">
       <div className="wrap">
         <div className="rv">
-          <p className="eyebrow">Join from Kasaragod or anywhere</p>
-          <h2>Join WellMart Winners Club in Kasaragod.</h2>
-          <p className="lede">
-            Message us on WhatsApp or call the office. We will confirm the official payment details and add you to the
-            member updates.
-          </p>
+          <p className="eyebrow">{contact.eyebrow}</p>
+          <h2>{contact.title}</h2>
+          <p className="lede">{contact.lede}</p>
           <div className="cta">
             <Button href={JOIN_LINK} variant="white" external>
-              WhatsApp us
+              {contact.cta}
             </Button>
             <Button href={`tel:${COMPANY.phone}`} variant="outline">
               Call {COMPANY.phoneDisplay}

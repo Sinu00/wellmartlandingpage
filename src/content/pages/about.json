@@ -1,0 +1,22 @@
+{
+  "seo": {
+    "title": "About WellMart | Kasaragod showroom",
+    "description": "WellMart Winners Club LLP, Golden Arcade, New Bus Stand, Kasaragod."
+  },
+  "hero": {
+    "eyebrow": "About",
+    "title": "A furniture and electronics showroom in Kasaragod.",
+    "lede": "WellMart Winners Club LLP sells home furniture and electronics from Golden Arcade, New Bus Stand. Walk in, call, or WhatsApp."
+  },
+  "sections": [
+    {
+      "title": "What we sell",
+      "text": "Sofas, dining sets, wardrobes, beds, and office furniture. TVs, air conditioners, washing machines, kitchen appliances, phones, and other home electronics. Stock changes, so ask before you travel."
+    },
+    {
+      "title": "The showroom",
+      "text": "We are on the second floor of Golden Arcade, next to the new bus stand. Bring measurements if you are buying furniture. For electronics we can talk through size, power, and what fits the room."
+    }
+  ],
+  "cta": "WhatsApp us"
+}

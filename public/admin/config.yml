@@ -1,0 +1,551 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS settings. The CMS is served at /admin and edits the JSON files in
+# src/content through the GitHub API. Docs: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: Sinu00/wellmartlandingpage
+  branch: main
+  # Sign-in is by GitHub access token, which needs no login server.
+  # To give the shop staff a username and password instead (no GitHub account),
+  # set up Sveltia CMS Additions and replace the line below with these two:
+  #   auth_type: additions
+  #   base_url: https://<your-worker>.workers.dev
+  # Steps: README.md, "Signing in".
+  auth_methods: [token]
+
+site_url: https://www.wellmartwinnersclub.com
+app_title: WellMart content manager
+logo:
+  src: /favicon.png
+
+# One plain form per file: no generic preview pane or AI panel next to it.
+editor:
+  preview: false
+  assistant: false
+
+# Uploaded photos are saved in the repository and served from /uploads.
+media_folder: /public/uploads
+public_folder: /uploads
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      # Photos are resized and converted to WebP in the browser before upload.
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1600
+        height: 1600
+  stock_assets:
+    providers: []
+
+collections:
+  # ------------------------------------------------------------------ Shop
+  - name: shop
+    label: Shop
+    icon: storefront
+    description: Company details and the product list.
+    files:
+      - name: site
+        label: Company and contact
+        icon: contact_phone
+        file: src/content/site.json
+        fields:
+          - { name: legalName, label: Company name, widget: string }
+          - name: tagline
+            label: Footer line
+            widget: string
+            hint: Shown in the footer after the address.
+          - name: addressLines
+            label: Address
+            label_singular: line
+            widget: list
+            min: 1
+            hint: One line of the address per row.
+          - name: phone
+            label: Phone number
+            widget: string
+            hint: With the country code, for example +91 90611 33123.
+            pattern: &phonePattern ['^\+[0-9][0-9 ]{7,18}$', 'Start with + and the country code, then digits and spaces only.']
+          - { name: email, label: Email, widget: string, type: email }
+          - { name: mapsUrl, label: Google Maps link, widget: string, type: url }
+          - name: whatsapp
+            label: WhatsApp
+            widget: object
+            fields:
+              - name: number
+                label: WhatsApp number
+                widget: string
+                hint: With the country code, for example +91 90611 33123.
+                pattern: *phonePattern
+              - name: shopMessage
+                label: Message from the shop pages
+                widget: string
+                hint: The text a visitor's WhatsApp chat opens with.
+              - { name: emiMessage, label: Message from the monthly payments page, widget: string }
+              - { name: joinMessage, label: Message from the Winners Club page, widget: string }
+              - { name: fullPayMessage, label: Message from the pay-in-full offer, widget: string }
+          - name: postalAddress
+            label: Address for search engines
+            widget: object
+            collapsed: true
+            hint: The same address split into parts, for the business details Google reads.
+            fields:
+              - { name: street, label: Building and street, widget: string }
+              - { name: locality, label: Town, widget: string }
+              - { name: region, label: State, widget: string }
+              - { name: postalCode, label: PIN code, widget: string }
+              - name: country
+                label: Country code
+                widget: string
+                pattern: ['^[A-Z]{2}$', 'Two capital letters, for example IN.']
+
+      - name: products
+        label: Products
+        icon: inventory_2
+        file: src/content/products.json
+        fields:
+          - name: products
+            label: Products
+            label_singular: product
+            widget: list
+            collapsed: auto
+            summary: '{{name}}'
+            thumbnail: image
+            hint: Drag to reorder. The site shows the products in this order.
+            fields:
+              - { name: name, label: Name, widget: string }
+              - name: category
+                label: Category
+                widget: select
+                options:
+                  - { label: Furniture, value: furniture }
+                  - { label: Electronics, value: electronics }
+              - { name: image, label: Photo, widget: image, choose_url: false }
+              - name: featured
+                label: Show on the home page
+                widget: boolean
+                required: false
+                default: false
+
+  # ------------------------------------------------------------ Shop pages
+  - name: pages
+    label: Shop pages
+    icon: web
+    description: Text and photos on the shop pages.
+    files:
+      - name: home
+        label: Home
+        icon: home
+        file: src/content/pages/home.json
+        preview_path: /#/
+        fields:
+          - &seo
+            name: seo
+            label: Browser tab and search
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: lede, label: Intro text, widget: text }
+              - { name: primaryCta, label: WhatsApp button, widget: string }
+              - { name: secondaryCta, label: Maps button, widget: string }
+              - { name: image, label: Photo, widget: image, choose_url: false }
+              - name: imageAlt
+                label: Photo description
+                widget: string
+                hint: Read out by screen readers and shown if the photo cannot load.
+          - name: categories
+            label: Shop by category
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - name: furniture
+                label: Furniture tile
+                widget: object
+                fields: &tile
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: string }
+                  - { name: image, label: Photo, widget: image, choose_url: false }
+              - name: electronics
+                label: Electronics tile
+                widget: object
+                fields: *tile
+          - name: products
+            label: Product section
+            widget: object
+            hint: The products shown here are the ones with "Show on the home page" switched on in Products.
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: visit
+            label: Visit us
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: clubNote
+            label: Winners Club note
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: cta, label: Button, widget: string }
+
+      - name: about
+        label: About
+        icon: info
+        file: src/content/pages/about.json
+        preview_path: /#/about
+        fields:
+          - *seo
+          - &hero
+            name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string, required: false }
+              - { name: title, label: Heading, widget: string }
+              - { name: lede, label: Intro text, widget: text, required: false }
+          - name: sections
+            label: Sections
+            label_singular: section
+            widget: list
+            collapsed: auto
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: cta, label: WhatsApp button, widget: string }
+
+      - name: furniture
+        label: Furniture
+        icon: chair
+        file: src/content/pages/furniture.json
+        preview_path: /#/furniture
+        fields:
+          - *seo
+          - *hero
+
+      - name: electronics
+        label: Electronics
+        icon: tv
+        file: src/content/pages/electronics.json
+        preview_path: /#/electronics
+        fields:
+          - *seo
+          - *hero
+
+      - name: emi
+        label: Monthly payments
+        icon: payments
+        file: src/content/pages/emi.json
+        preview_path: /#/emi
+        fields:
+          - *seo
+          - *hero
+          - name: card
+            label: How it works
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - name: points
+                label: Bullet points
+                label_singular: point
+                widget: list
+                hint: One point per row.
+              - { name: cta, label: WhatsApp button, widget: string }
+
+      - name: offers
+        label: Offers
+        icon: sell
+        file: src/content/pages/offers.json
+        preview_path: /#/offers
+        fields:
+          - *seo
+          - *hero
+          - { name: text, label: Text, widget: text }
+          - { name: cta, label: WhatsApp button, widget: string }
+
+  # ---------------------------------------------------------- Winners Club
+  - name: club
+    label: Winners Club
+    icon: emoji_events
+    description: >-
+      The Winners Club page. In any text you can type `{fee}`, `{total}`, `{months}` or `{winners}`
+      and the site fills in the monthly payment, the plan total, the number of months and the
+      number of winners, so the figures always match the plan.
+    files:
+      - name: plan
+        label: Plan and prizes
+        icon: redeem
+        file: src/content/club/plan.json
+        preview_path: /#/winners-club
+        fields:
+          - name: monthlyFee
+            label: Monthly payment
+            widget: number
+            value_type: int
+            min: 1
+            before_input: ₹
+          - name: months
+            label: Monthly draws
+            label_singular: month
+            widget: list
+            min: 1
+            collapsed: auto
+            summary: '{{label}}'
+            hint: One entry per draw. The number of months, the plan total and every winner count on the site are worked out from this list.
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                hint: For example Month 1.
+              - name: bumper
+                label: Bumper draw
+                widget: boolean
+                required: false
+                default: false
+                hint: Gives the month the gold bumper styling.
+              - name: headline
+                label: Headline prize
+                widget: object
+                fields:
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    default: gift
+                    options: &prizeIcons
+                      - { label: iPhone, value: iphone }
+                      - { label: House, value: house }
+                      - { label: Gold coin, value: coin }
+                      - { label: Phone, value: mobile }
+                      - { label: Tablet, value: tablet }
+                      - { label: Cash, value: cash }
+                      - { label: Home appliance, value: appliance }
+                      - { label: Scooter, value: scooter }
+                      - { label: Gift box (any other prize), value: gift }
+                  - { name: kicker, label: Small heading, widget: string, default: Headline prize }
+                  - { name: name, label: Prize, widget: string }
+                  - name: alt
+                    label: Alternative prize
+                    widget: string
+                    required: false
+                    hint: Shown as "Prize or alternative prize".
+                  - { name: winners, label: Winners, widget: number, value_type: int, min: 1, default: 1 }
+                  - name: note
+                    label: Winners note
+                    widget: string
+                    required: false
+                    hint: Replaces the usual "1 winner" under the prize.
+              - name: prizes
+                label: Other prizes
+                label_singular: prize
+                widget: list
+                collapsed: auto
+                summary: '{{name}} × {{winners}}'
+                fields:
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    default: gift
+                    options: *prizeIcons
+                  - { name: name, label: Prize, widget: string }
+                  - { name: winners, label: Winners, widget: number, value_type: int, min: 1, default: 5 }
+
+      - name: page
+        label: Page text
+        icon: article
+        file: src/content/club/page.json
+        preview_path: /#/winners-club
+        fields:
+          - name: seo
+            label: Google and link previews
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Page title
+                widget: string
+                hint: Shown in Google results, the browser tab and link previews on WhatsApp.
+              - name: description
+                label: Description
+                widget: text
+                hint: The sentence or two under the title in Google results and link previews.
+              - name: businessDescription
+                label: Business description
+                widget: text
+                hint: Part of the business details search engines read.
+              - name: fallbackText
+                label: Fallback text
+                widget: text
+                hint: Shown to visitors and crawlers that cannot run the page.
+          - name: hero
+            label: Top of the page
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - name: headline
+                label: Headline
+                widget: text
+                hint: One row per line of the headline. Put `*stars*` around words to make them pink and `**two stars**` to make them gold.
+              - { name: lede, label: Intro text, widget: text }
+              - { name: primaryCta, label: WhatsApp button, widget: string }
+              - { name: secondaryCta, label: Prizes button, widget: string }
+              - name: stats
+                label: Figures
+                label_singular: figure
+                widget: list
+                max: 3
+                collapsed: auto
+                summary: '{{value}} {{label}}'
+                fields:
+                  - { name: value, label: Figure, widget: string }
+                  - { name: label, label: Caption, widget: string }
+              - name: orbs
+                label: Bubbles around the bag
+                label_singular: bubble
+                widget: list
+                min: 4
+                max: 4
+                hint: Four prize names of one or two short words, one per row.
+          - name: ticker
+            label: Scrolling prize strip
+            label_singular: prize
+            widget: list
+            min: 6
+            hint: One prize per row. Keep at least six so the strip fills the screen.
+          - name: how
+            label: How it works
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - name: steps
+                label: Steps
+                label_singular: step
+                widget: list
+                collapsed: auto
+                summary: '{{title}}'
+                fields:
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    options:
+                      - { label: Payment card, value: card }
+                      - { label: Live video, value: play }
+                      - { label: Trophy, value: trophy }
+                      - { label: Gift box, value: gift }
+                  - { name: title, label: Heading, widget: string }
+                  - { name: body, label: Text, widget: text }
+                  - { name: tag, label: Tag, widget: string }
+          - name: prizes
+            label: Prize calendar
+            widget: object
+            collapsed: true
+            hint: The prizes themselves are edited in Plan and prizes.
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - name: title
+                label: Heading
+                widget: text
+                hint: One row per line of the heading.
+              - { name: text, label: Text, widget: text }
+              - { name: drawNote, label: Note under each month, widget: string }
+          - name: total
+            label: Grand total
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - name: title
+                label: Heading
+                widget: string
+                hint: Shown under the big winner count.
+              - name: text
+                label: Text
+                widget: text
+                hint: Type `{breakdown}` where the winners per month should be listed.
+          - name: draw
+            label: Live draw
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: badge, label: Badge, widget: string }
+              - { name: cardTitle, label: Card heading, widget: string }
+              - { name: cardText, label: Card text, widget: text }
+              - name: channels
+                label: Channels
+                label_singular: channel
+                widget: list
+                collapsed: auto
+                summary: '{{name}}'
+                fields:
+                  - name: type
+                    label: Channel
+                    widget: select
+                    options:
+                      - { label: YouTube, value: youtube }
+                      - { label: WhatsApp, value: whatsapp }
+                      - { label: Instagram, value: instagram }
+                  - { name: name, label: Name, widget: string }
+                  - { name: note, label: Note, widget: string }
+          - name: offer
+            label: Pay-in-full offer
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: primaryCta, label: WhatsApp button, widget: string }
+              - { name: secondaryCta, label: Terms button, widget: string }
+          - name: contact
+            label: Contact
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Small heading, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: lede, label: Text, widget: text }
+              - { name: cta, label: WhatsApp button, widget: string }
+          - name: footerNote
+            label: Footer note
+            widget: text
+            hint: Added to the footer on the Winners Club page.
+
+      - name: terms
+        label: Terms and conditions
+        icon: gavel
+        file: src/content/club/terms.json
+        preview_path: /#/winners-club
+        fields:
+          - { name: eyebrow, label: Small heading, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - name: items
+            label: Terms
+            label_singular: term
+            widget: list
+            min: 1
+            collapsed: auto
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: body, label: Text, widget: text }

@@ -21,6 +21,11 @@ const ICONS = {
     props: line(),
     body: <><circle cx="6.5" cy="17" r="2.5" /><circle cx="17.5" cy="17" r="2.5" /><path d="M9 17h6M6.5 14.5L10 8h4l2.5 6.5M3 12h3" /></>,
   },
+  // generic prize, for anything without its own icon
+  gift: {
+    props: line(),
+    body: <><rect x="3.5" y="8" width="17" height="4" rx="1" /><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z" /></>,
+  },
 
   // headline prizes (64)
   iphone: {

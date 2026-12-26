@@ -2,7 +2,10 @@ import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
 import { useTilt } from '../hooks/usePointerFx';
 import Icon from './Icon';
-import { MONTHS, monthWinners } from '../data';
+import { Lines } from './RichText';
+import { CLUB, MONTHS, monthWinners } from '../data';
+
+const winnersLabel = (n) => `${n} ${n === 1 ? 'winner' : 'winners'}`;
 
 function MonthCard({ month, index, count }) {
   const ref = useRef(null);
@@ -34,24 +37,22 @@ function MonthCard({ month, index, count }) {
               </>
             )}
           </h3>
-          <div className="w">{headline.note ?? `${headline.winners} winner`}</div>
+          <div className="w">{headline.note || winnersLabel(headline.winners)}</div>
         </div>
       </div>
 
       <ul className="prize-list">
-        {month.prizes.map((p) => (
-          <li key={p.name}>
+        {month.prizes.map((p, i) => (
+          <li key={i}>
             <Icon name={p.icon} />
             <span>{p.name}</span>
-            <b>
-              {p.winners} {p.winners === 1 ? 'winner' : 'winners'}
-            </b>
+            <b>{winnersLabel(p.winners)}</b>
           </li>
         ))}
       </ul>
 
       <div className="month-foot">
-        <span className="draw">Live draw at WellMart office</span>
+        <span className="draw">{CLUB.prizes.drawNote}</span>
         <span>{drawLabel}</span>
       </div>
     </article>
@@ -86,7 +87,10 @@ export default function PrizeCalendar() {
           }
 
           const segments = MONTHS.length - 1;
-          const distance = () => track.current.scrollWidth - window.innerWidth;
+          // A single month has nothing to scroll to, and a short plan can fit on a wide screen.
+          if (segments < 1) return;
+          const distance = () => Math.max(0, track.current.scrollWidth - window.innerWidth);
+
           gsap.to(track.current, {
             x: () => -distance(),
             ease: 'none',
@@ -119,27 +123,22 @@ export default function PrizeCalendar() {
       <div className="months-inner">
         <div className="wrap months-head rv">
           <div>
-            <p className="eyebrow">Prize calendar</p>
+            <p className="eyebrow">{CLUB.prizes.eyebrow}</p>
             <h2>
-              WellMart Winners Club prizes.
-              <br />
-              Four months. Four draws.
+              <Lines text={CLUB.prizes.title} />
             </h2>
-            <p>
-              Every month has its own headline prize plus gold coins, 5G phones, cash and appliance kits. Month four is
-              the bumper draw.
-            </p>
+            <p>{CLUB.prizes.text}</p>
           </div>
           <div className="progress" aria-hidden="true">
             {MONTHS.map((m, i) => (
-              <i key={m.id} className={m.bumper ? 'gold' : undefined} ref={(el) => (bars.current[i] = el)} />
+              <i key={i} className={m.bumper ? 'gold' : undefined} ref={(el) => (bars.current[i] = el)} />
             ))}
           </div>
         </div>
 
         <div className="months-track" ref={track}>
           {MONTHS.map((m, i) => (
-            <MonthCard key={m.id} month={m} index={i} count={MONTHS.length} />
+            <MonthCard key={i} month={m} index={i} count={MONTHS.length} />
           ))}
         </div>
       </div>

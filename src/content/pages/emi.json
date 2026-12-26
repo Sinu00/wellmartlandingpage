@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "title": "Monthly payments | WellMart Kasaragod",
+    "description": "Ask WellMart in Kasaragod about monthly payments."
+  },
+  "hero": {
+    "eyebrow": "Monthly payments",
+    "title": "Buy now, pay across months.",
+    "lede": "Ask at the showroom or on WhatsApp about monthly payment options on furniture and electronics. Terms depend on the product and your documents."
+  },
+  "card": {
+    "title": "How it works here",
+    "text": "Come to Golden Arcade with your ID and bank details, or message us first. We will tell you what monthly payment options are available for the item you want. We do not list bank or NBFC partners on this site.",
+    "points": [
+      "Ask before you buy. Not every item has the same plan.",
+      "Bring identity proof and a bank passbook or statement if we ask for them.",
+      "Final approval sits with the finance partner, not with a page on this website."
+    ],
+    "cta": "Ask about monthly payments"
+  }
+}

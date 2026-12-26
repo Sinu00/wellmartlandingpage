@@ -1,0 +1,161 @@
+{
+  "monthlyFee": 500,
+  "months": [
+    {
+      "label": "Month 1",
+      "bumper": false,
+      "headline": {
+        "icon": "iphone",
+        "kicker": "Headline prize",
+        "name": "iPhone 18 Pro",
+        "alt": "",
+        "winners": 1,
+        "note": ""
+      },
+      "prizes": [
+        {
+          "icon": "coin",
+          "name": "1 Gram Gold Coin",
+          "winners": 5
+        },
+        {
+          "icon": "mobile",
+          "name": "5G Mobile Phone",
+          "winners": 5
+        },
+        {
+          "icon": "tablet",
+          "name": "Android Tablet",
+          "winners": 5
+        },
+        {
+          "icon": "cash",
+          "name": "₹10,000 Cash Prize",
+          "winners": 5
+        },
+        {
+          "icon": "appliance",
+          "name": "Home Appliances Kit",
+          "winners": 5
+        }
+      ]
+    },
+    {
+      "label": "Month 2",
+      "bumper": false,
+      "headline": {
+        "icon": "iphone",
+        "kicker": "Headline prize",
+        "name": "iPhone 17 Pro",
+        "alt": "",
+        "winners": 1,
+        "note": ""
+      },
+      "prizes": [
+        {
+          "icon": "coin",
+          "name": "1 Gram Gold Coin",
+          "winners": 5
+        },
+        {
+          "icon": "mobile",
+          "name": "5G Mobile Phone",
+          "winners": 5
+        },
+        {
+          "icon": "cash",
+          "name": "₹10,000 Cash Prize",
+          "winners": 5
+        },
+        {
+          "icon": "appliance",
+          "name": "Home Appliances Kit",
+          "winners": 5
+        }
+      ]
+    },
+    {
+      "label": "Month 3",
+      "bumper": false,
+      "headline": {
+        "icon": "iphone",
+        "kicker": "Headline prize",
+        "name": "iPhone 17 Pro",
+        "alt": "",
+        "winners": 1,
+        "note": ""
+      },
+      "prizes": [
+        {
+          "icon": "coin",
+          "name": "1 Gram Gold Coin",
+          "winners": 5
+        },
+        {
+          "icon": "tablet",
+          "name": "Android Tablet",
+          "winners": 5
+        },
+        {
+          "icon": "mobile",
+          "name": "5G Mobile Phone",
+          "winners": 5
+        },
+        {
+          "icon": "cash",
+          "name": "₹10,000 Cash Prize",
+          "winners": 5
+        },
+        {
+          "icon": "appliance",
+          "name": "Home Appliances Kit",
+          "winners": 5
+        }
+      ]
+    },
+    {
+      "label": "Month 4 · Bumper",
+      "bumper": true,
+      "headline": {
+        "icon": "house",
+        "kicker": "Bumper prize · your choice",
+        "name": "A House",
+        "alt": "Mahindra Thar",
+        "winners": 1,
+        "note": "1 winner chooses"
+      },
+      "prizes": [
+        {
+          "icon": "scooter",
+          "name": "Electric Scooter",
+          "winners": 1
+        },
+        {
+          "icon": "coin",
+          "name": "1 Gram Gold Coin",
+          "winners": 5
+        },
+        {
+          "icon": "mobile",
+          "name": "5G Mobile Phone",
+          "winners": 5
+        },
+        {
+          "icon": "cash",
+          "name": "₹10,000 Cash Prize",
+          "winners": 5
+        },
+        {
+          "icon": "tablet",
+          "name": "Android Tablet",
+          "winners": 5
+        },
+        {
+          "icon": "appliance",
+          "name": "Home Appliances Kit",
+          "winners": 5
+        }
+      ]
+    }
+  ]
+}

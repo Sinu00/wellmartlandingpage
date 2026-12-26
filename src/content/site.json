@@ -1,0 +1,26 @@
+{
+  "legalName": "WellMart Winners Club LLP",
+  "tagline": "Furniture and electronics showroom.",
+  "addressLines": [
+    "Golden Arcade Building, 2nd Floor",
+    "New Bus Stand, Kasaragod",
+    "Kerala 671121, India"
+  ],
+  "phone": "+91 90611 33123",
+  "email": "wellmartwinnersclub@gmail.com",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Golden+Arcade+Building+New+Bus+Stand+Kasaragod+Kerala+671121",
+  "whatsapp": {
+    "number": "+91 90611 33123",
+    "shopMessage": "Hi WellMart, I want to know about furniture and electronics",
+    "emiMessage": "Hi WellMart, I want to ask about monthly payments",
+    "joinMessage": "Hi WellMart, I want to join the Winners Club",
+    "fullPayMessage": "Hi WellMart, I want to pay the full {total} for the Winners Club"
+  },
+  "postalAddress": {
+    "street": "Golden Arcade Building, 2nd Floor, New Bus Stand",
+    "locality": "Kasaragod",
+    "region": "Kerala",
+    "postalCode": "671121",
+    "country": "IN"
+  }
+}

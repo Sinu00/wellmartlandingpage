@@ -1,0 +1,148 @@
+{
+  "products": [
+    {
+      "name": "Sectional sofa set",
+      "category": "furniture",
+      "image": "/uploads/sofa.png",
+      "featured": true
+    },
+    {
+      "name": "65-inch 4K smart TV",
+      "category": "electronics",
+      "image": "/uploads/tv.png",
+      "featured": true
+    },
+    {
+      "name": "6-seater dining table set",
+      "category": "furniture",
+      "image": "/uploads/dining.png",
+      "featured": true
+    },
+    {
+      "name": "Inverter split AC",
+      "category": "electronics",
+      "image": "/uploads/ac.png",
+      "featured": true
+    },
+    {
+      "name": "4-door wardrobe with mirror",
+      "category": "furniture",
+      "image": "/uploads/wardrobe.png",
+      "featured": true
+    },
+    {
+      "name": "Front-load washing machine",
+      "category": "electronics",
+      "image": "/uploads/washer.png",
+      "featured": true
+    },
+    {
+      "name": "King size upholstered bed",
+      "category": "furniture",
+      "image": "/uploads/bed.png",
+      "featured": true
+    },
+    {
+      "name": "5G smartphone",
+      "category": "electronics",
+      "image": "/uploads/phone.png",
+      "featured": true
+    },
+    {
+      "name": "Memory foam mattress",
+      "category": "furniture",
+      "image": "/uploads/bed.png",
+      "featured": false
+    },
+    {
+      "name": "Dressing table with LED mirror",
+      "category": "furniture",
+      "image": "/uploads/dressing.png",
+      "featured": false
+    },
+    {
+      "name": "6-drawer chest",
+      "category": "furniture",
+      "image": "/uploads/dressing.png",
+      "featured": false
+    },
+    {
+      "name": "High-back office chair",
+      "category": "furniture",
+      "image": "/uploads/chair.png",
+      "featured": false
+    },
+    {
+      "name": "Height-adjustable desk",
+      "category": "furniture",
+      "image": "/uploads/chair.png",
+      "featured": false
+    },
+    {
+      "name": "Solid wood bookcase",
+      "category": "furniture",
+      "image": "/uploads/wardrobe.png",
+      "featured": false
+    },
+    {
+      "name": "Shoe rack with seating",
+      "category": "furniture",
+      "image": "/uploads/dining.png",
+      "featured": false
+    },
+    {
+      "name": "Sofa cum bed",
+      "category": "furniture",
+      "image": "/uploads/sofa.png",
+      "featured": false
+    },
+    {
+      "name": "Android tablet",
+      "category": "electronics",
+      "image": "/uploads/phone.png",
+      "featured": false
+    },
+    {
+      "name": "RO water purifier",
+      "category": "electronics",
+      "image": "/uploads/purifier.png",
+      "featured": false
+    },
+    {
+      "name": "Heavy-duty mixer grinder",
+      "category": "electronics",
+      "image": "/uploads/mixer.png",
+      "featured": false
+    },
+    {
+      "name": "Digital air fryer",
+      "category": "electronics",
+      "image": "/uploads/mixer.png",
+      "featured": false
+    },
+    {
+      "name": "Kitchen chimney",
+      "category": "electronics",
+      "image": "/uploads/mixer.png",
+      "featured": false
+    },
+    {
+      "name": "AC voltage stabilizer",
+      "category": "electronics",
+      "image": "/uploads/ac.png",
+      "featured": false
+    },
+    {
+      "name": "Soundbar with subwoofer",
+      "category": "electronics",
+      "image": "/uploads/tv.png",
+      "featured": false
+    },
+    {
+      "name": "Automatic dishwasher",
+      "category": "electronics",
+      "image": "/uploads/washer.png",
+      "featured": false
+    }
+  ]
+}

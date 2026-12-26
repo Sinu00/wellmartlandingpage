@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo-pink.png';
 import Icon from './Icon';
-import { COMPANY, JOIN_LINK, SHOP_LINK } from '../data';
+import { CLUB, COMPANY, JOIN_LINK, SHOP_LINK } from '../data';
 
 export function Footer() {
   const club = useLocation().pathname === '/winners-club';
@@ -13,10 +13,8 @@ export function Footer() {
           <img src={logo} alt="WellMart" />
         </Link>
         <p className="legal">
-          {COMPANY.legalName} · {COMPANY.addressLines.join(', ')}. Furniture and electronics showroom.
-          {club
-            ? ' Winners Club payments are non-refundable. Prizes are provided as determined by the company and cannot be exchanged for cash.'
-            : null}
+          {COMPANY.legalName} · {COMPANY.addressLines.join(', ')}. {COMPANY.tagline}
+          {club ? ` ${CLUB.footerNote}` : null}
         </p>
       </div>
     </footer>

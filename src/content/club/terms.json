@@ -1,0 +1,47 @@
+{
+  "eyebrow": "Terms & conditions",
+  "title": "WellMart Winners Club terms, in plain words.",
+  "intro": "Please read these before you join. Payments are non-refundable, and only members who complete all four months are eligible for prizes.",
+  "items": [
+    {
+      "title": "Scheme duration",
+      "body": "The duration of this scheme is {months} months."
+    },
+    {
+      "title": "Monthly payment",
+      "body": "Each member must pay {fee} per month continuously for {months} months, making the total payment {total}."
+    },
+    {
+      "title": "Special surprise gift",
+      "body": "Members who pay the full {months}-month amount of {total} in a single payment will receive a special surprise gift."
+    },
+    {
+      "title": "Monthly draw and winner announcement",
+      "body": "The draw is conducted every month at the WellMart office in the presence of the participants and the public. It is also broadcast through YouTube Live, and winner announcements and updates are shared through WhatsApp and Instagram."
+    },
+    {
+      "title": "Eligibility for scheme benefits",
+      "body": "Only members who complete the full payment for all {months} months are eligible to receive all benefits offered under the scheme."
+    },
+    {
+      "title": "No refund policy",
+      "body": "Payments made under this scheme are non-refundable under any circumstances."
+    },
+    {
+      "title": "Incomplete payment",
+      "body": "Members who fail to complete the full payment will not be eligible for a refund or any prize or benefit under the scheme."
+    },
+    {
+      "title": "Prizes cannot be exchanged for cash",
+      "body": "Promotional gifts or prizes cannot be exchanged for or converted into cash."
+    },
+    {
+      "title": "Prize specifications",
+      "body": "All prizes, including the brand, model, specifications, colour, variant, or other details, are provided as determined by the company."
+    },
+    {
+      "title": "Official payment method only",
+      "body": "All payments must be made only through WellMart's officially authorised account or payment method. WellMart is not responsible for payments made to any unauthorised individual, personal account, agent, or any other payment method not officially approved by the company."
+    }
+  ]
+}

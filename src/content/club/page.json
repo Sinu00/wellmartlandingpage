@@ -1,0 +1,120 @@
+{
+  "seo": {
+    "title": "WellMart Winners Club | {fee}/month lucky draw, Kasaragod",
+    "description": "WellMart Winners Club in Kasaragod. Pay {fee} a month for {months} months. {winners} winners across live monthly draws. iPhone, gold, cash, a Thar or a house. WhatsApp to join.",
+    "businessDescription": "WellMart Winners Club in Kasaragod. Pay {fee} a month for {months} months. Live monthly lucky draws for iPhone, gold, cash, a Mahindra Thar or a house.",
+    "fallbackText": "Pay {fee} a month for {months} months. Monthly public lucky draws streamed on YouTube Live. Prizes include iPhone, 1 gram gold coins, cash, a Mahindra Thar or a house."
+  },
+  "hero": {
+    "eyebrow": "Kasaragod · WellMart Winners Club · {months}-month lucky draw · {winners} winners",
+    "headline": "Pay {fee} a month.\nWin an *iPhone*, gold,\na **Thar**… or a **house**.",
+    "lede": "Four monthly draws held in public at the WellMart office and streamed live on YouTube. Every member who completes the {total} plan is in every draw.",
+    "primaryCta": "Join the club",
+    "secondaryCta": "See all prizes",
+    "stats": [
+      {
+        "value": "{winners}",
+        "label": "Winners in {months} months"
+      },
+      {
+        "value": "{months}",
+        "label": "Live monthly draws"
+      },
+      {
+        "value": "{fee}",
+        "label": "Per month, {months} months"
+      }
+    ],
+    "orbs": [
+      "1g Gold",
+      "₹10k",
+      "Thar",
+      "iPhone"
+    ]
+  },
+  "ticker": [
+    "iPhone 18 Pro",
+    "1 Gram Gold Coin",
+    "5G Mobile Phone",
+    "Android Tablet",
+    "₹10,000 Cash",
+    "Home Appliances Kit",
+    "Electric Scooter",
+    "House or Mahindra Thar",
+    "{winners} Winners"
+  ],
+  "how": {
+    "eyebrow": "How it works",
+    "title": "How WellMart Winners Club works.",
+    "text": "The plan runs for four months. Stay paid up and you are automatically entered into every monthly draw, including the bumper draw in month four.",
+    "steps": [
+      {
+        "icon": "card",
+        "title": "Join and pay {fee} a month",
+        "body": "Pay only through WellMart's officially authorised account. Four payments of {fee} complete the {total} plan.",
+        "tag": "{fee} × {months} months"
+      },
+      {
+        "icon": "play",
+        "title": "Watch the live draw every month",
+        "body": "Draws happen at the WellMart office in front of participants and the public, and are broadcast on YouTube Live.",
+        "tag": "Public draw · YouTube Live"
+      },
+      {
+        "icon": "trophy",
+        "title": "Collect your prize",
+        "body": "Winners are announced on WhatsApp and Instagram. Complete all four payments to stay eligible for every benefit.",
+        "tag": "{winners} winners over {months} draws"
+      }
+    ]
+  },
+  "prizes": {
+    "eyebrow": "Prize calendar",
+    "title": "WellMart Winners Club prizes.\nFour months. Four draws.",
+    "text": "Every month has its own headline prize plus gold coins, 5G phones, cash and appliance kits. Month four is the bumper draw.",
+    "drawNote": "Live draw at WellMart office"
+  },
+  "total": {
+    "eyebrow": "Grand total",
+    "title": "winners across four draws",
+    "text": "{breakdown}. Every completed plan is in every draw."
+  },
+  "draw": {
+    "eyebrow": "Transparent by design",
+    "title": "Every WellMart Winners Club draw happens in front of you.",
+    "badge": "Monthly · Live",
+    "cardTitle": "Drawn at the WellMart office, in the presence of participants and the public.",
+    "cardText": "The draw is also broadcast on YouTube Live, so members anywhere can watch it as it happens. Winners and updates are then posted on WhatsApp and Instagram.",
+    "channels": [
+      {
+        "type": "youtube",
+        "name": "YouTube Live",
+        "note": "Watch the draw as it happens"
+      },
+      {
+        "type": "whatsapp",
+        "name": "WhatsApp",
+        "note": "Winner announcements and updates"
+      },
+      {
+        "type": "instagram",
+        "name": "Instagram",
+        "note": "Winner posts and stories"
+      }
+    ]
+  },
+  "offer": {
+    "eyebrow": "Pay in full, get more",
+    "title": "Pay the full {total} in one go and unwrap a surprise gift.",
+    "text": "Members who clear all four months in a single payment receive a special surprise gift from WellMart, on top of entry into every draw.",
+    "primaryCta": "Ask about full payment",
+    "secondaryCta": "Read the terms"
+  },
+  "contact": {
+    "eyebrow": "Join from Kasaragod or anywhere",
+    "title": "Join WellMart Winners Club in Kasaragod.",
+    "lede": "Message us on WhatsApp or call the office. We will confirm the official payment details and add you to the member updates.",
+    "cta": "WhatsApp us"
+  },
+  "footerNote": "Winners Club payments are non-refundable. Prizes are provided as determined by the company and cannot be exchanged for cash."
+}

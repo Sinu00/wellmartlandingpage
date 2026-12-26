@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import Button from './Button';
-import { FULL_PAY_LINK, PLAN_TOTAL, formatINR } from '../data';
+import { CLUB, FULL_PAY_LINK } from '../data';
 import { onScrollTo } from '../lib/scroll';
 
 export default function FullPaymentOffer() {
@@ -24,23 +24,22 @@ export default function FullPaymentOffer() {
     { scope: ref }
   );
 
+  const { offer } = CLUB;
+
   return (
     <section className="section offer" ref={ref}>
       <div className="wrap">
         <div className="offer-card rv">
           <div>
-            <p className="eyebrow gold">Pay in full, get more</p>
-            <h2>Pay the full {formatINR(PLAN_TOTAL)} in one go and unwrap a surprise gift.</h2>
-            <p>
-              Members who clear all four months in a single payment receive a special surprise gift from WellMart, on top
-              of entry into every draw.
-            </p>
+            <p className="eyebrow gold">{offer.eyebrow}</p>
+            <h2>{offer.title}</h2>
+            <p>{offer.text}</p>
             <div className="cta">
               <Button href={FULL_PAY_LINK} variant="gold" external>
-                Ask about full payment
+                {offer.primaryCta}
               </Button>
               <Button href="#/winners-club" variant="ghost" onClick={onScrollTo('terms')}>
-                Read the terms
+                {offer.secondaryCta}
               </Button>
             </div>
           </div>

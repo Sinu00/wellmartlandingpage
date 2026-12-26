@@ -1,0 +1,42 @@
+{
+  "seo": {
+    "title": "WellMart | Furniture and electronics, Kasaragod",
+    "description": "WellMart showroom at Golden Arcade, New Bus Stand, Kasaragod."
+  },
+  "hero": {
+    "eyebrow": "Furniture and electronics · Kasaragod",
+    "title": "Furniture and electronics for homes in Kasaragod.",
+    "lede": "WellMart is a showroom at Golden Arcade, New Bus Stand. Come in for sofas, wardrobes, TVs, ACs, and home appliances, or message us on WhatsApp.",
+    "primaryCta": "WhatsApp the shop",
+    "secondaryCta": "Open in Maps",
+    "image": "/uploads/hero-showroom.png",
+    "imageAlt": "WellMart showroom with furniture and electronics on display"
+  },
+  "categories": {
+    "title": "Shop by category.",
+    "furniture": {
+      "title": "Furniture",
+      "text": "Sofas, dining, wardrobes, beds, and office chairs.",
+      "image": "/uploads/sofa.png"
+    },
+    "electronics": {
+      "title": "Electronics",
+      "text": "TVs, ACs, washing machines, phones, and kitchen appliances.",
+      "image": "/uploads/tv.png"
+    }
+  },
+  "products": {
+    "title": "In the showroom now.",
+    "text": "Ask on WhatsApp for current stock, size, and price. What you see here is a sample of what we keep."
+  },
+  "visit": {
+    "eyebrow": "Visit us",
+    "title": "Golden Arcade, New Bus Stand.",
+    "text": "Walk in during shop hours or call ahead. We will confirm what is in stock and help you choose furniture and electronics for the house."
+  },
+  "clubNote": {
+    "title": "WellMart also runs a member savings scheme.",
+    "text": "The Winners Club is a separate {months}-month plan with monthly draws. Read the terms before you join.",
+    "cta": "Winners Club"
+  }
+}

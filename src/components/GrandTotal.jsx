@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
-import { MONTHS, TOTAL_WINNERS, monthWinners } from '../data';
+import { CLUB, MONTHS, TOTAL_WINNERS, monthWinners } from '../data';
 
 const PX_PER_WINNER = 6;
 
@@ -35,23 +35,18 @@ export default function GrandTotal() {
     { scope: ref }
   );
 
-  const [m1, m2, m3, m4] = MONTHS.map(monthWinners);
-
   return (
     <section className="section total-sec" ref={ref}>
       <div className="wrap">
-        <p className="eyebrow rv">Grand total</p>
+        <p className="eyebrow rv">{CLUB.total.eyebrow}</p>
         <div className="big-num" ref={counter}>
           {TOTAL_WINNERS}
         </div>
-        <h2 className="rv">winners across four draws</h2>
-        <p className="rv">
-          {m1} in month one, {m2} in month two, {m3} in month three and {m4} in the bumper month. Every completed plan
-          is in every draw.
-        </p>
+        <h2 className="rv">{CLUB.total.title}</h2>
+        <p className="rv">{CLUB.total.text}</p>
         <div className="bars" role="img" aria-label={`Winners per month: ${MONTHS.map((m) => `${m.label} ${monthWinners(m)}`).join(', ')}`}>
           {MONTHS.map((m, i) => (
-            <div key={m.id} className={`bar${m.bumper ? ' gold' : ''}`}>
+            <div key={i} className={`bar${m.bumper ? ' gold' : ''}`}>
               <div className="fill" style={{ '--h': `${monthWinners(m) * PX_PER_WINNER}px` }}>
                 <b>{monthWinners(m)}</b>
               </div>

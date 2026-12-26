@@ -2,37 +2,34 @@ import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import Icon from '../components/Icon';
 import ProductGrid from '../components/ProductGrid';
-import { COMPANY, SHOP_LINK } from '../data';
+import { COMPANY, PAGES, SHOP_LINK } from '../data';
 import { FEATURED } from '../data/products';
-import showroom from '../assets/products/hero-showroom.png';
-import sofa from '../assets/products/sofa.png';
-import tv from '../assets/products/tv.png';
+import { mediaUrl } from '../lib/media';
 import useSeo from '../hooks/useSeo';
 
 export default function Home() {
-  useSeo({
-    title: 'WellMart | Furniture and electronics, Kasaragod',
-    description: 'WellMart showroom at Golden Arcade, New Bus Stand, Kasaragod.',
-    index: false,
-  });
+  const { seo, hero, categories, products, visit, clubNote } = PAGES.home;
+  useSeo({ title: seo.title, description: seo.description, index: false });
+  const tiles = [
+    { to: '/furniture', ...categories.furniture },
+    { to: '/electronics', ...categories.electronics },
+  ];
+
   return (
     <main>
       <section className="shop-hero">
         <div className="wrap shop-hero-grid">
           <div>
-            <p className="eyebrow">Furniture and electronics · Kasaragod</p>
-            <h1>Furniture and electronics for homes in Kasaragod.</h1>
-            <p className="lede">
-              WellMart is a showroom at Golden Arcade, New Bus Stand. Come in for sofas, wardrobes, TVs, ACs, and home
-              appliances, or message us on WhatsApp.
-            </p>
+            <p className="eyebrow">{hero.eyebrow}</p>
+            <h1>{hero.title}</h1>
+            <p className="lede">{hero.lede}</p>
             <div className="cta">
               <Button href={SHOP_LINK} external>
-                WhatsApp the shop
+                {hero.primaryCta}
                 <Icon name="arrow" />
               </Button>
               <Button href={COMPANY.mapsUrl} variant="ghost" external>
-                Open in Maps
+                {hero.secondaryCta}
               </Button>
             </div>
             <p className="shop-address">
@@ -40,7 +37,7 @@ export default function Home() {
             </p>
           </div>
           <div className="shop-hero-art">
-            <img src={showroom} alt="WellMart showroom with furniture and electronics on display" />
+            <img src={mediaUrl(hero.image)} alt={hero.imageAlt} />
           </div>
         </div>
       </section>
@@ -48,23 +45,18 @@ export default function Home() {
       <section className="section cats">
         <div className="wrap">
           <div className="section-head">
-            <h2>Shop by category.</h2>
+            <h2>{categories.title}</h2>
           </div>
           <div className="cat-grid">
-            <Link to="/furniture" className="cat-tile">
-              <img src={sofa} alt="" />
-              <div>
-                <h3>Furniture</h3>
-                <p>Sofas, dining, wardrobes, beds, and office chairs.</p>
-              </div>
-            </Link>
-            <Link to="/electronics" className="cat-tile">
-              <img src={tv} alt="" />
-              <div>
-                <h3>Electronics</h3>
-                <p>TVs, ACs, washing machines, phones, and kitchen appliances.</p>
-              </div>
-            </Link>
+            {tiles.map((tile) => (
+              <Link to={tile.to} className="cat-tile" key={tile.to}>
+                <img src={mediaUrl(tile.image)} alt="" />
+                <div>
+                  <h3>{tile.title}</h3>
+                  <p>{tile.text}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -72,8 +64,8 @@ export default function Home() {
       <section className="section" id="products">
         <div className="wrap">
           <div className="section-head">
-            <h2>In the showroom now.</h2>
-            <p>Ask on WhatsApp for current stock, size, and price. What you see here is a sample of what we keep.</p>
+            <h2>{products.title}</h2>
+            <p>{products.text}</p>
           </div>
           <ProductGrid featured={FEATURED} />
         </div>
@@ -82,12 +74,9 @@ export default function Home() {
       <section className="section visit">
         <div className="wrap visit-grid">
           <div>
-            <p className="eyebrow">Visit us</p>
-            <h2>Golden Arcade, New Bus Stand.</h2>
-            <p>
-              Walk in during shop hours or call ahead. We will confirm what is in stock and help you choose furniture
-              and electronics for the house.
-            </p>
+            <p className="eyebrow">{visit.eyebrow}</p>
+            <h2>{visit.title}</h2>
+            <p>{visit.text}</p>
             <div className="cta">
               <Button href={`tel:${COMPANY.phone}`} variant="ghost">
                 Call {COMPANY.phoneDisplay}
@@ -120,11 +109,11 @@ export default function Home() {
         <div className="wrap">
           <div className="club-note-card">
             <div>
-              <h2>WellMart also runs a member savings scheme.</h2>
-              <p>The Winners Club is a separate 4-month plan with monthly draws. Read the terms before you join.</p>
+              <h2>{clubNote.title}</h2>
+              <p>{clubNote.text}</p>
             </div>
             <Button to="/winners-club" variant="ghost">
-              Winners Club
+              {clubNote.cta}
               <Icon name="arrow" />
             </Button>
           </div>

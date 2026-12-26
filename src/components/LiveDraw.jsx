@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useTilt } from '../hooks/usePointerFx';
 import Icon from './Icon';
 import logo from '../assets/logo-white.png';
-import { CHANNELS, MONTHLY_FEE, MONTH_COUNT, PLAN_TOTAL, TOTAL_WINNERS, formatINR } from '../data';
+import { CHANNELS, CLUB, MONTHLY_FEE, MONTH_COUNT, PLAN_TOTAL, TOTAL_WINNERS, formatINR } from '../data';
 
 function MemberTicket() {
   const ref = useRef(null);
@@ -46,21 +46,20 @@ function MemberTicket() {
 }
 
 export default function LiveDraw() {
+  const { draw } = CLUB;
+
   return (
     <section className="section live" id="draw">
       <div className="wrap">
         <div className="section-head rv">
-          <p className="eyebrow">Transparent by design</p>
-          <h2>Every WellMart Winners Club draw happens in front of you.</h2>
+          <p className="eyebrow">{draw.eyebrow}</p>
+          <h2>{draw.title}</h2>
         </div>
         <div className="live-grid">
           <div className="live-card main rv">
-            <span className="live-badge">Monthly · Live</span>
-            <h3>Drawn at the WellMart office, in the presence of participants and the public.</h3>
-            <p>
-              The draw is also broadcast on YouTube Live, so members anywhere can watch it as it happens. Winners and
-              updates are then posted on WhatsApp and Instagram.
-            </p>
+            <span className="live-badge">{draw.badge}</span>
+            <h3>{draw.cardTitle}</h3>
+            <p>{draw.cardText}</p>
             <div className="channels">
               {CHANNELS.map((c) => (
                 <div className={`channel ${c.key}`} key={c.key}>

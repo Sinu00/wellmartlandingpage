@@ -3,16 +3,13 @@ import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import ConfettiCanvas from './ConfettiCanvas';
 import Button from './Button';
 import Icon from './Icon';
+import RichText, { Lines } from './RichText';
 import bag from '../assets/bag-white.png';
-import { JOIN_LINK, MONTHLY_FEE, MONTH_COUNT, PLAN_TOTAL, TOTAL_WINNERS, formatINR } from '../data';
+import { CLUB, JOIN_LINK } from '../data';
 import { onScrollTo } from '../lib/scroll';
 
-const ORBS = [
-  { cls: 'o1', label: <>1g<br />Gold</> },
-  { cls: 'pink o2', label: '₹10k' },
-  { cls: 'o3', label: 'Thar' },
-  { cls: 'pink o4', label: 'iPhone' },
-];
+// The four bubble positions around the bag mark.
+const ORB_CLASSES = ['o1', 'pink o2', 'o3', 'pink o4'];
 
 /** `play` flips to true when the loader curtain starts lifting. */
 export default function Hero({ play }) {
@@ -48,61 +45,46 @@ export default function Hero({ play }) {
     if (play) intro.current?.play();
   }, [play]);
 
+  const { hero } = CLUB;
+
   return (
     <section className="hero" id="top" ref={ref}>
       <ConfettiCanvas />
       <div className="wrap">
         <div className="hero-copy">
           <p className="eyebrow" data-intro>
-            Kasaragod · WellMart Winners Club · {MONTH_COUNT}-month lucky draw · {TOTAL_WINNERS} winners
+            {hero.eyebrow}
           </p>
           <h1 data-intro>
-            <span className="line">
-              <span>
-                Pay <span className="rupee">₹</span>
-                {MONTHLY_FEE} a month.
+            {hero.headline.split('\n').map((line, i) => (
+              <span className="line" key={i}>
+                <span>
+                  <RichText text={line} />
+                </span>
               </span>
-            </span>
-            <span className="line">
-              <span>
-                Win an <em>iPhone</em>, gold,
-              </span>
-            </span>
-            <span className="line">
-              <span>
-                a <span className="gold">Thar</span>… or a <span className="gold">house</span>.
-              </span>
-            </span>
+            ))}
           </h1>
           <p className="lede" data-intro>
-            Four monthly draws held in public at the WellMart office and streamed live on YouTube. Every member who
-            completes the {formatINR(PLAN_TOTAL)} plan is in every draw.
+            {hero.lede}
           </p>
           <div className="cta" data-intro>
             <Button href={JOIN_LINK} external>
-              Join the club
+              {hero.primaryCta}
               <Icon name="arrow" />
             </Button>
             <Button href="#/winners-club" variant="ghost" onClick={onScrollTo('prizes')}>
-              See all prizes
+              {hero.secondaryCta}
             </Button>
           </div>
           <div className="stats" data-intro>
-            <div className="stat">
-              <b className="num">{TOTAL_WINNERS}</b>
-              <small>Winners in {MONTH_COUNT} months</small>
-            </div>
-            <div className="stat">
-              <b className="num">{MONTH_COUNT}</b>
-              <small>Live monthly draws</small>
-            </div>
-            <div className="stat">
-              <b className="num">
-                <span className="rupee">₹</span>
-                {MONTHLY_FEE}
-              </b>
-              <small>Per month, {MONTH_COUNT} months</small>
-            </div>
+            {hero.stats.map((stat, i) => (
+              <div className="stat" key={i}>
+                <b className="num">
+                  <RichText text={stat.value} />
+                </b>
+                <small>{stat.label}</small>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -110,9 +92,10 @@ export default function Hero({ play }) {
           <div className="ring" />
           <div className="ring r2" />
           <div className="ring r3" />
-          {ORBS.map((o) => (
-            <div key={o.cls} className={`orb ${o.cls}`}>
-              {o.label}
+          {hero.orbs.slice(0, ORB_CLASSES.length).map((label, i) => (
+            <div key={i} className={`orb ${ORB_CLASSES[i]}`}>
+              {/* One word per line, so two short words fit the bubble. */}
+              <Lines text={label.trim().replace(/\s+/g, '\n')} />
             </div>
           ))}
           <div className="bag">

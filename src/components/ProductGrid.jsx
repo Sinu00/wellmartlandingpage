@@ -6,8 +6,8 @@ export default function ProductGrid({ category, featured }) {
 
   return (
     <ul className="product-grid">
-      {items.map((p) => (
-        <li key={p.id}>
+      {items.map((p, i) => (
+        <li key={i}>
           <a className="product-card" href={SHOP_LINK} target="_blank" rel="noopener">
             <div className="product-card-img">
               <img src={p.image} alt={p.name} />
